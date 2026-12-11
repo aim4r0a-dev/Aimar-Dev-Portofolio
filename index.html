@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aimar Dev Portofolio</title>
+    <!-- Menggunakan Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter agar tampilan lebih bersih -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi untuk efek jatuh simbol </> */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.25;
+            }
+            90% {
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .falling-code {
+            position: fixed;
+            top: -10vh;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            font-family: monospace;
+            font-weight: bold;
+            animation: fall linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- Container untuk animasi berjatuhan </> -->
+    <div id="falling-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- SLOT GAMBAR LOGO DI NAVBAR (Bisa diganti link gambarnya di atribut src) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl overflow-hidden border-2 border-indigo-500/50 group-hover:border-indigo-400 transition-colors bg-slate-800 flex items-center justify-center">
+                        <!-- GANTI URL GAMBAR DI BAWAH INI DENGAN LOGO KAMU -->
+                        <img src="coding_logo.png" 
+                             alt="Logo Navbar" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/100x100/1e293b/a5b4fc?text=Logo'">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors">
+                        Aimar<span class="text-indigo-500">Abiyasa</span>
+                    </span>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#pengenalan" class="text-slate-300 hover:text-indigo-400 transition-colors">Tentang</a>
+                    <a href="#kemampuan" class="text-slate-300 hover:text-indigo-400 transition-colors">Kemampuan</a>
+                    <a href="#hobi" class="text-slate-300 hover:text-indigo-400 transition-colors">Hobi</a>
+                    <a href="#proyek" class="text-slate-300 hover:text-indigo-400 transition-colors">Proyek</a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#pengenalan" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Tentang</a>
+            <a href="#kemampuan" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Kemampuan</a>
+            <a href="#hobi" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Hobi</a>
+            <a href="#proyek" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Proyek</a>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-28 py-16">
+
+        <!-- 1. BAGIAN PENGENALAN DIRI -->
+        <section id="pengenalan" class="flex flex-col items-center text-center pt-6">
+            
+            <!-- SLOT GAMBAR DI ATAS PENGENALAN DIRI -->
+            <div class="relative mb-8 group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full blur opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-slate-900 bg-slate-800">
+                    <!-- GANTI URL GAMBAR DI BAWAH INI DENGAN FOTO PROFIL KAMU -->
+                    <img src="Toyota Avanza.jpg" 
+                         alt="Foto Profil" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/400x400/1e293b/ffffff?text=Profil'">
+                </div>
+            </div>
+
+            <!-- Teks Pengenalan (Ubah sesuai data diri kamu) -->
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-4">
+                Halo, Selamat Datang! 👋🙂
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+                Gua <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Aimar Abiyasa Pradipta</span>
+            </h1>
+            <p class="max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
+                <!-- Ganti paragraf ini dengan deskripsi singkat tentang dirimu -->
+               adalah seorang pelajar sekaligus pengembang web dan pemodel 3d modeling lalu cliping video mobil🤙⚡🙂
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#proyek" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-lg shadow-indigo-600/25">
+                    Lihat Proyek Gua
+                </a>
+                <a href="#kemampuan" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 transition-all">
+                    Eksplorasi Skill
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. BAGIAN KEMAMPUAN (SKILLS) -->
+        <section id="kemampuan" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Kemampuan yang Dimiliki</h2>
+                <p class="text-slate-400">Beberapa keahlian dan teknologi yang saya kuasai saat ini.</p>
+            </div>
+
+            <!-- Grid Kartu Kemampuan (Bisa ditambah atau diubah teksnya) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-xl mb-4">
+                        &lt;/&gt;
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Web Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Membangun tampilan website responsif menggunakan HTML, CSS, Tailwind, dan JavaScript modern.
+                    </p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold text-xl mb-4">
+                        🎨
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Python Programming</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Menguasai bahasa pemrograman Python untuk pengembangan software dan analisis data.
+                    </p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-purple-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-xl mb-4">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Problem Solving</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Menganalisis masalah logika pemrograman dan mencari solusi algoritma yang efisien.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BAGIAN HOBI -->
+        <section id="hobi" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Hobi & Minat</h2>
+                <p class="text-slate-400">Kegiatan yang saya nikmati di waktu luang.</p>
+            </div>
+
+            Inilah Hobi gua yang gua lakukan di waktu luang
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">💻</div>
+                    <h3 class="font-semibold text-white mb-1">Ngoding</h3>
+                    <p class="text-xs text-slate-400">Eksperimen proyek kecil website dan simulasi jaringan wifi</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">🎮</div>
+                    <h3 class="font-semibold text-white mb-1">Gaming</h3>
+                    <p class="text-xs text-slate-400">Bermain game AAA dan android yaitu Gran Turismo 7 dan Roblox CDID</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">🎧</div>
+                    <h3 class="font-semibold text-white mb-1">Musik</h3>
+                    <p class="text-xs text-slate-400">Mendengarkan lagu remix minang breakbeat dan lagu barat remixed seperti Taragak Pulang dan Desert Rain</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="font-semibold text-white mb-1">Membaca</h3>
+                    <p class="text-xs text-slate-400">Artikel teknologi dan otomotif sekaligus keuangan</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BAGIAN PROYEK -->
+        <section id="proyek" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-3">Pemrograman website dan model 3d</h2>
+                <p class="text-slate-400">ini merupakan karya yang gua buat di vscode dan blender.</p>
+            </div>
+
+            <!-- Grid Kartu Proyek (Ubah gambar, judul, deskripsi, dan link proyek) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Proyek 1 -->
+                <div class="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800 flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-800">
+                            <img src="Screenshot (138).png" 
+                                 alt="Proyek 1" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 font-medium">HTML</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 font-medium">Tailwind</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Website Belajar web dev Html css javascript</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Proyek yang gua buat untuk belajar web dev Html css javascript, ini merupakan proyek dibuat pada 7 bulan yang lalu, jika ingin belajar buka linknya https://aim4r0a-dev.github.io/Web-Dev-Academy/
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <a href="https://aim4r0a-dev.github.io/Web-Dev-Academy/" class="inline-flex items-center text-sm font-semibold text-indigo-400 hover:text-indigo-300">
+                            Lihat Detail Proyek &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800 flex flex-col justify-between group">
+                    <div>
+                        <div class="h-48 overflow-hidden bg-slate-800">
+                            <video src="WhatsApp Video 2026-12-11 at 19.58.50.mp4" 
+                                 alt="Proyek 2" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 font-medium">Cliping</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-medium">Car clips</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Toyota Innova Video Clips</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Proyek ini dibuat ketika gua sedang gabut dan membuat video klip mobil toyota innova menggunakan lagu minang breakbeat, untuk linknya di youtube https://www.youtube.com/shorts/im45Upzh37k dan tiktok https://www.tiktok.com/@mcrsoftfans/video/7717937643077569800?is_from_webapp=1&sender_device=pc&web_id=7554987209616360980
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <a href="https://www.youtube.com/shorts/im45Upzh37k" class="inline-flex items-center text-sm font-semibold text-indigo-400 hover:text-indigo-300">
+                            Lihat Detail Proyek &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800 bg-slate-950/90 py-8 text-center text-sm text-slate-500">
+        <p>&copy; 2026 Aimar Abiyasa Pradipta. Dibuat dengan imajinatif🤙⚡🙂 &lt;/&gt;</p>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI & ANIMASI BERJATUHAN </> -->
+    <script>
+        // 1. Toggle Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Menutup menu mobile saat link diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Efek Animasi Simbol </> Berjatuhan
+        function createFallingCode() {
+            const container = document.getElementById('falling-container');
+            if (!container) return;
+
+            const symbol = document.createElement('div');
+            symbol.classList.add('falling-code');
+            symbol.innerText = '</>';
+
+            // Posisi horizontal acak (0% sampai 95% lebar layar)
+            symbol.style.left = Math.random() * 95 + 'vw';
+
+            // Ukuran font acak antara 14px hingga 28px
+            const size = Math.floor(Math.random() * 14) + 14;
+            symbol.style.fontSize = size + 'px';
+
+            // Variasi warna biru/indigo/cyan agar menyatu dengan tema
+            const colors = ['text-indigo-500', 'text-cyan-500', 'text-purple-500', 'text-slate-600'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            symbol.classList.add(randomColor);
+
+            // Durasi jatuh acak antara 6 hingga 14 detik
+            const duration = Math.random() * 8 + 6;
+            symbol.style.animationDuration = duration + 's';
+
+            container.appendChild(symbol);
+
+            // Hapus elemen setelah selesai animasi agar tidak memberatkan memori
+            setTimeout(() => {
+                symbol.remove();
+            }, duration * 1000);
+        }
+
+        // Jalankan pembuatan simbol </> secara berkala setiap 700ms
+        window.addEventListener('load', () => {
+            // Munculkan beberapa di awal agar langsung terlihat
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createFallingCode, i * 300);
+            }
+            setInterval(createFallingCode, 700);
+        });
+    </script>
+</body>
+</html>
